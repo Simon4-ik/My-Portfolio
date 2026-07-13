@@ -1,0 +1,108 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sunset-bg: #FFF9F5;
+  --color-sunset-charcoal: #2D3436;
+  --color-sunset-brand: #FF7E5F;
+  --color-sunset-peach: #FEB47B;
+
+  --color-sunset-50: #FFF9F5;
+  --color-sunset-100: #FEE4D2;
+  --color-sunset-200: #fdd4a3;
+  --color-sunset-300: #FEB47B;
+  --color-sunset-400: #FD997D;
+  --color-sunset-500: #FF7E5F;
+  --color-sunset-600: #E66647;
+  --color-sunset-700: #C2410C;
+  --color-sunset-800: #9a3412;
+  --color-sunset-900: #7c2d12;
+  --color-sunset-950: #2D3436;
+
+  --color-twilight-50: #faf8fc;
+  --color-twilight-100: #f1eef7;
+  --color-twilight-200: #e5def0;
+  --color-twilight-300: #d0c2e3;
+  --color-twilight-400: #b49fd1;
+  --color-twilight-500: #9474bd;
+  --color-twilight-600: #7b57a3;
+  --color-twilight-700: #624285;
+  --color-twilight-800: #4f366b;
+  --color-twilight-900: #1b1329;
+  --color-twilight-950: #0b0714;
+}
+
+@layer utilities {
+  .bg-sunset-gradient {
+    background: linear-gradient(135deg, var(--color-sunset-brand) 0%, var(--color-sunset-peach) 100%);
+  }
+
+  .text-sunset-gradient {
+    background: linear-gradient(135deg, var(--color-sunset-brand) 0%, #D946EF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-sunrise-gradient {
+    background: linear-gradient(135deg, var(--color-sunset-brand) 0%, var(--color-sunset-peach) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .border-sunset-gradient {
+    border-image: linear-gradient(135deg, var(--color-sunset-brand), var(--color-sunset-peach)) 1;
+  }
+
+  .glass-light {
+    background: rgba(255, 249, 245, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 126, 95, 0.15);
+  }
+
+  .glass-dark {
+    background: rgba(11, 7, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 126, 95, 0.15);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* height of sticky navbar */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0b0714;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

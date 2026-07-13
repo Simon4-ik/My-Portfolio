@@ -1,0 +1,829 @@
+<!-- Header -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        [class.glass-dark]="isDarkMode()" [class.glass-light]="!isDarkMode()"
+        [class.shadow-md]="true" [class.border-b]="true"
+        [class.border-white/5]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Logo -->
+      <button class="flex-shrink-0 cursor-pointer focus:outline-none" (click)="scrollTo('home')" aria-label="Go to top">
+        <span class="font-display font-bold text-xl tracking-tight flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-sunset-gradient flex items-center justify-center text-white text-base">M</span>
+          <span [class.text-white]="isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()">Muhammadabdulloh</span>
+        </span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-1 lg:space-x-2 items-center">
+        <button (click)="scrollTo('home')" 
+                class="px-4 py-2 rounded-lg font-sans text-sm font-medium transition-colors cursor-pointer"
+                [class.text-sunset-brand]="activeSection() === 'home'"
+                [class.text-slate-400]="activeSection() !== 'home' && isDarkMode()"
+                [class.text-slate-600]="activeSection() !== 'home' && !isDarkMode()"
+                [class.hover:text-sunset-brand]="true">Home</button>
+        <button (click)="scrollTo('about')" 
+                class="px-4 py-2 rounded-lg font-sans text-sm font-medium transition-colors cursor-pointer"
+                [class.text-sunset-brand]="activeSection() === 'about'"
+                [class.text-slate-400]="activeSection() !== 'about' && isDarkMode()"
+                [class.text-slate-600]="activeSection() !== 'about' && !isDarkMode()"
+                [class.hover:text-sunset-brand]="true">About</button>
+        <button (click)="scrollTo('skills')" 
+                class="px-4 py-2 rounded-lg font-sans text-sm font-medium transition-colors cursor-pointer"
+                [class.text-sunset-brand]="activeSection() === 'skills'"
+                [class.text-slate-400]="activeSection() !== 'skills' && isDarkMode()"
+                [class.text-slate-600]="activeSection() !== 'skills' && !isDarkMode()"
+                [class.hover:text-sunset-brand]="true">Skills</button>
+        <button (click)="scrollTo('projects')" 
+                class="px-4 py-2 rounded-lg font-sans text-sm font-medium transition-colors cursor-pointer"
+                [class.text-sunset-brand]="activeSection() === 'projects'"
+                [class.text-slate-400]="activeSection() !== 'projects' && isDarkMode()"
+                [class.text-slate-600]="activeSection() !== 'projects' && !isDarkMode()"
+                [class.hover:text-sunset-brand]="true">Projects</button>
+        <button (click)="scrollTo('experience')" 
+                class="px-4 py-2 rounded-lg font-sans text-sm font-medium transition-colors cursor-pointer"
+                [class.text-sunset-brand]="activeSection() === 'experience'"
+                [class.text-slate-400]="activeSection() !== 'experience' && isDarkMode()"
+                [class.text-slate-600]="activeSection() !== 'experience' && !isDarkMode()"
+                [class.hover:text-sunset-brand]="true">Experience</button>
+        <button (click)="scrollTo('contact')" 
+                class="px-4 py-2 rounded-lg font-sans text-sm font-medium transition-colors cursor-pointer"
+                [class.text-sunset-brand]="activeSection() === 'contact'"
+                [class.text-slate-400]="activeSection() !== 'contact' && isDarkMode()"
+                [class.text-slate-600]="activeSection() !== 'contact' && !isDarkMode()"
+                [class.hover:text-sunset-brand]="true">Contact</button>
+
+        <span class="w-px h-6 bg-slate-300 dark:bg-slate-700 mx-2"></span>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" (click)="toggleTheme()"
+                class="p-2.5 rounded-lg transition-all duration-300 cursor-pointer flex items-center justify-center border hover:scale-105 active:scale-95"
+                [class.bg-slate-900]="isDarkMode()" [class.border-slate-800]="isDarkMode()" [class.text-sunset-peach]="isDarkMode()"
+                [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/20]="!isDarkMode()" [class.text-sunset-brand]="!isDarkMode()">
+          @if (isDarkMode()) {
+            <mat-icon class="text-xl">light_mode</mat-icon>
+          } @else {
+            <mat-icon class="text-xl">dark_mode</mat-icon>
+          }
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center md:hidden gap-3">
+        <!-- Theme Toggle (Mobile) -->
+        <button (click)="toggleTheme()"
+                class="p-2 rounded-lg transition-all cursor-pointer flex items-center justify-center border"
+                [class.bg-slate-900]="isDarkMode()" [class.border-slate-800]="isDarkMode()" [class.text-sunset-peach]="isDarkMode()"
+                [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/20]="!isDarkMode()" [class.text-sunset-brand]="!isDarkMode()">
+          @if (isDarkMode()) {
+            <mat-icon class="text-xl">light_mode</mat-icon>
+          } @else {
+            <mat-icon class="text-xl">dark_mode</mat-icon>
+          }
+        </button>
+
+        <button (click)="toggleMobileMenu()"
+                class="p-2 rounded-lg cursor-pointer transition-colors"
+                [class.text-slate-400]="isDarkMode()" [class.text-slate-700]="!isDarkMode()"
+                [class.hover:bg-slate-800]="isDarkMode()" [class.hover:bg-slate-100]="!isDarkMode()">
+          <mat-icon class="text-2xl">{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  @if (mobileMenuOpen()) {
+    <div class="md:hidden border-t animate-in fade-in slide-in-from-top-4 duration-200"
+         [class.bg-slate-950]="isDarkMode()" [class.bg-sunset-bg]="!isDarkMode()"
+         [class.border-slate-850]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+      <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3 flex flex-col">
+        <button (click)="scrollTo('home')" class="w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors"
+                [class.bg-sunset-brand/10]="activeSection() === 'home'" [class.text-sunset-brand]="activeSection() === 'home'"
+                [class.text-slate-300]="activeSection() !== 'home' && isDarkMode()" [class.text-sunset-charcoal]="activeSection() !== 'home' && !isDarkMode()">Home</button>
+        <button (click)="scrollTo('about')" class="w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors"
+                [class.bg-sunset-brand/10]="activeSection() === 'about'" [class.text-sunset-brand]="activeSection() === 'about'"
+                [class.text-slate-300]="activeSection() !== 'about' && isDarkMode()" [class.text-sunset-charcoal]="activeSection() !== 'about' && !isDarkMode()">About Me</button>
+        <button (click)="scrollTo('skills')" class="w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors"
+                [class.bg-sunset-brand/10]="activeSection() === 'skills'" [class.text-sunset-brand]="activeSection() === 'skills'"
+                [class.text-slate-300]="activeSection() !== 'skills' && isDarkMode()" [class.text-sunset-charcoal]="activeSection() !== 'skills' && !isDarkMode()">Skills</button>
+        <button (click)="scrollTo('projects')" class="w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors"
+                [class.bg-sunset-brand/10]="activeSection() === 'projects'" [class.text-sunset-brand]="activeSection() === 'projects'"
+                [class.text-slate-300]="activeSection() !== 'projects' && isDarkMode()" [class.text-sunset-charcoal]="activeSection() !== 'projects' && !isDarkMode()">Projects</button>
+        <button (click)="scrollTo('experience')" class="w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors"
+                [class.bg-sunset-brand/10]="activeSection() === 'experience'" [class.text-sunset-brand]="activeSection() === 'experience'"
+                [class.text-slate-300]="activeSection() !== 'experience' && isDarkMode()" [class.text-sunset-charcoal]="activeSection() !== 'experience' && !isDarkMode()">Experience</button>
+        <button (click)="scrollTo('contact')" class="w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors"
+                [class.bg-sunset-brand/10]="activeSection() === 'contact'" [class.text-sunset-brand]="activeSection() === 'contact'"
+                [class.text-slate-300]="activeSection() !== 'contact' && isDarkMode()" [class.text-sunset-charcoal]="activeSection() !== 'contact' && !isDarkMode()">Contact</button>
+      </div>
+    </div>
+  }
+</header>
+
+<!-- Main Container -->
+<div class="min-h-screen transition-colors duration-300"
+     [class.bg-twilight-950]="isDarkMode()" [class.bg-sunset-bg]="!isDarkMode()"
+     [class.text-slate-100]="isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()">
+
+  <!-- Hero Section -->
+  <section id="home" class="relative pt-32 pb-24 md:pt-40 md:pb-36 overflow-hidden">
+    <!-- Visual background glow spots -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full filter blur-[120px] opacity-20 pointer-events-none bg-gradient-to-tr from-sunset-brand to-sunset-peach"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Text details -->
+        <div class="lg:col-span-7 space-y-6 md:space-y-8 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium tracking-wide border transition-all duration-300"
+               [class.bg-slate-900/80]="isDarkMode()" [class.border-slate-850]="isDarkMode()" [class.text-sunset-brand]="isDarkMode()"
+               [class.bg-white/80]="!isDarkMode()" [class.border-sunset-brand/20]="!isDarkMode()" [class.text-sunset-brand]="!isDarkMode()">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-sunset-brand"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-sunset-brand"></span>
+            </span>
+            Junior AI Engineer &amp; Agent Specialist
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">
+            Building &amp; Shipping <br>
+            <span class="text-sunrise-gradient font-black">Intelligent AI Agents</span>
+          </h1>
+
+          <p class="font-sans text-lg sm:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light"
+             [class.text-slate-300]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">
+            Hi, I'm <span class="font-semibold text-sunset-charcoal dark:text-white">Muhammadabdulloh Nozimjonov</span>. 
+            An aspiring AI Engineer with a strong focus on LLMs and Multi-Agent structures, actively turning complex AI architectures into production-ready prototypes.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <button (click)="scrollTo('projects')"
+                    class="w-full sm:w-auto px-8 py-4 rounded-xl font-sans font-medium text-white bg-sunset-brand hover:opacity-90 shadow-lg shadow-sunset-brand/15 active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <span>View Projects</span>
+              <mat-icon class="text-lg">arrow_forward</mat-icon>
+            </button>
+            <a href="https://github.com/Simon4-ik" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto px-8 py-4 rounded-xl font-sans font-medium border active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
+               [class.border-slate-800]="isDarkMode()" [class.hover:bg-slate-900]="isDarkMode()" [class.text-white]="isDarkMode()"
+               [class.border-sunset-brand/30]="!isDarkMode()" [class.hover:bg-sunset-brand/5]="!isDarkMode()" [class.text-sunset-brand]="!isDarkMode()">
+              <span>GitHub Profile</span>
+              <mat-icon class="text-lg">terminal</mat-icon>
+            </a>
+            <button (click)="scrollTo('contact')"
+                    class="w-full sm:w-auto px-6 py-4 rounded-xl font-sans font-medium hover:opacity-80 active:scale-98 transition-all flex items-center justify-center gap-1.5 cursor-pointer text-sm"
+                    [class.text-slate-400]="isDarkMode()" [class.text-slate-600]="!isDarkMode()">
+              <span>Get In Touch</span>
+              <mat-icon class="text-base">mail_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Element: Professional Profile Portrait -->
+        <div class="lg:col-span-5 w-full max-w-md mx-auto">
+          <div class="rounded-3xl border overflow-hidden shadow-2xl relative transition-all duration-300"
+               [class.bg-slate-950/80]="isDarkMode()" [class.border-slate-850]="isDarkMode()"
+               [class.bg-slate-900]="!isDarkMode()" [class.border-slate-700]="!isDarkMode()">
+            <!-- Profile image container -->
+            <div class="relative w-full aspect-[3/4] overflow-hidden bg-slate-950 flex flex-col justify-end">
+              <!-- Soft background glow/vignette overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-90 z-10 pointer-events-none"></div>
+
+              <!-- Main portrait image with direct Google Drive hotlink + elegant high-quality online fallback -->
+              <img [src]="imageError() ? 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80' : 'https://lh3.googleusercontent.com/d/1G8UMjA4fbyjFB8NEnLJrV8Jsk6Dzch7o'"
+                   (error)="handleImageError()"
+                   alt="Muhammadabdulloh Nozimjonov"
+                   class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105 pointer-events-none"
+                   referrerpolicy="no-referrer" />
+
+              <!-- Overlay Details Panel (Floating glassmorphic card on photo) -->
+              <div class="relative z-20 p-6 space-y-4">
+                <div class="flex items-end justify-between gap-4">
+                  <div class="space-y-1 text-left">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wide bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                      Available for Projects
+                    </span>
+                    <h3 class="font-display font-black text-2xl text-white tracking-tight">
+                      Muhammadabdulloh Nozimjonov
+                    </h3>
+                    <p class="font-mono text-xs text-sunset-peach">
+                      Junior AI Engineer &amp; Agent Specialist
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about" class="py-20 md:py-28 relative border-t"
+           [class.border-slate-850]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <h2 class="font-display text-xs font-bold tracking-widest text-sunset-brand uppercase">Biography</h2>
+        <p class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">About Me</p>
+        <div class="w-12 h-1 bg-sunset-brand mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Visual details / Bento Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-6 rounded-3xl border transition-all duration-300 hover:scale-102 hover:shadow-md"
+               [class.bg-slate-900/60]="isDarkMode()" [class.border-white/5]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-sunset-brand/10 text-sunset-brand flex items-center justify-center">
+                <mat-icon>school</mat-icon>
+              </span>
+              <div>
+                <h4 class="font-display font-semibold text-base">Tomorrow School</h4>
+                <p class="text-xs text-slate-400 font-mono">AI Specialist Studies</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl border transition-all duration-300 hover:scale-102 hover:shadow-md"
+               [class.bg-slate-900/60]="isDarkMode()" [class.border-white/5]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-sunset-brand/10 text-sunset-brand flex items-center justify-center">
+                <mat-icon>workspace_premium</mat-icon>
+              </span>
+              <div>
+                <h4 class="font-display font-semibold text-base">Andijan State University</h4>
+                <p class="text-xs text-slate-400 font-mono">B.S. Computer Engineering</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-3xl border transition-all duration-300 hover:scale-102 hover:shadow-md"
+               [class.bg-slate-900/60]="isDarkMode()" [class.border-white/5]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-xl bg-sunset-brand/10 text-sunset-brand flex items-center justify-center">
+                <mat-icon>rocket_launch</mat-icon>
+              </span>
+              <div>
+                <h4 class="font-display font-semibold text-base">AI-Powered Startup</h4>
+                <p class="text-xs text-slate-400 font-mono">Co-Founder &amp; Developer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Narrative content -->
+        <div class="lg:col-span-7 space-y-6 text-base leading-relaxed">
+          <h3 class="font-display text-2xl font-bold tracking-tight">
+            Turning Sophisticated AI Concepts <br>
+            Into <span class="text-sunrise-gradient">Hands-on, Working Code</span>
+          </h3>
+
+          <p [class.text-slate-300]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">
+            As a student at <strong class="font-semibold text-sunset-charcoal dark:text-white">Tomorrow School</strong> 
+            and a Computer Engineering graduate from <strong class="font-semibold text-sunset-charcoal dark:text-white">Andijan State University</strong>,
+            I operate at the intersection of classical software foundations and next-generation intelligence.
+          </p>
+
+          <p [class.text-slate-300]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">
+            I am actively co-founding my first <strong class="font-semibold text-sunset-charcoal dark:text-white">AI-powered startup</strong>. 
+            My daily focus is building robust tools, orchestrating LLMs to carry out complex workflows, and deploying reliable, low-latency agents. Rather than just speaking about theories, I prioritize shipping practical, end-to-end working software that tackles real-world limits.
+          </p>
+
+          <div class="p-6 rounded-3xl border transition-all"
+               [class.bg-gradient-to-r]="true"
+               [class.from-[#FFF1EB]/40]="!isDarkMode()" [class.to-[#FFD1FF]/10]="!isDarkMode()"
+               [class.border-sunset-brand/10]="!isDarkMode()"
+               [class.from-[#2A1D1A]]="isDarkMode()" [class.to-[#1E1220]/40]="isDarkMode()"
+               [class.border-white/5]="isDarkMode()">
+            <p class="text-sm font-mono leading-relaxed"
+               [class.text-slate-400]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">
+              "The power of modern artificial intelligence doesn't lie in the size of the parameters alone, but in the precision of the orchestration layer connecting models with real APIs, reliable tools, and high-quality human workflows."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 md:py-28 relative border-t"
+           [class.border-slate-850]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <h2 class="font-display text-xs font-bold tracking-widest text-sunset-brand uppercase">Expertise</h2>
+        <p class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Core Capabilities &amp; Skills</p>
+        <div class="w-12 h-1 bg-sunset-brand mx-auto rounded-full"></div>
+      </div>
+
+      <!-- Skill Categories Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        @for (group of skillGroups; track group.name) {
+          <div class="p-8 rounded-3xl border transition-all duration-300 shadow-sm flex flex-col justify-between"
+               [class.bg-slate-900/40]="isDarkMode()" [class.border-white/5]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+            <div class="space-y-6">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl flex items-center justify-center text-white bg-sunset-gradient shadow-md">
+                  <mat-icon>{{ group.icon }}</mat-icon>
+                </span>
+                <h3 class="font-display font-bold text-lg" [class.text-white]="isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()">
+                  {{ group.name }}
+                </h3>
+              </div>
+
+              <!-- Skills list -->
+              <div class="space-y-4 pt-2">
+                @for (skill of group.skills; track skill.name) {
+                  <div class="space-y-1">
+                    <div class="flex justify-between items-center text-sm">
+                      <span class="font-medium" [class.text-slate-200]="isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()">{{ skill.name }}</span>
+                      <span class="font-mono text-xs text-sunset-brand">{{ skill.level }}%</span>
+                    </div>
+                    <!-- Progress bar -->
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                      <div class="h-full bg-sunset-brand rounded-full transition-all duration-1000" [style.width.%]="skill.level"></div>
+                    </div>
+                    @if (skill.info) {
+                      <span class="block text-[11px] leading-tight text-slate-500 font-mono">{{ skill.info }}</span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 md:py-28 relative border-t"
+           [class.border-slate-850]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+        <h2 class="font-display text-xs font-bold tracking-widest text-sunset-brand uppercase">Portfolio</h2>
+        <p class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Selected Projects</p>
+        <div class="w-12 h-1 bg-sunset-brand mx-auto rounded-full"></div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <button (click)="setProjectCategory('all')"
+                class="px-5 py-2.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer hover:scale-102"
+                [class.bg-sunset-brand]="selectedProjectCategory() === 'all'"
+                [class.text-white]="selectedProjectCategory() === 'all'"
+                [class.bg-slate-900]="selectedProjectCategory() !== 'all' && isDarkMode()"
+                [class.text-slate-300]="selectedProjectCategory() !== 'all' && isDarkMode()"
+                [class.bg-white]="selectedProjectCategory() !== 'all' && !isDarkMode()"
+                [class.text-slate-600]="selectedProjectCategory() !== 'all' && !isDarkMode()"
+                [class.border]="true"
+                [class.border-white/5]="isDarkMode() && selectedProjectCategory() !== 'all'"
+                [class.border-sunset-brand/10]="!isDarkMode() && selectedProjectCategory() !== 'all'">
+          All Projects
+        </button>
+        <button (click)="setProjectCategory('agents')"
+                class="px-5 py-2.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer hover:scale-102"
+                [class.bg-sunset-brand]="selectedProjectCategory() === 'agents'"
+                [class.text-white]="selectedProjectCategory() === 'agents'"
+                [class.bg-slate-900]="selectedProjectCategory() !== 'agents' && isDarkMode()"
+                [class.text-slate-300]="selectedProjectCategory() !== 'agents' && isDarkMode()"
+                [class.bg-white]="selectedProjectCategory() !== 'agents' && !isDarkMode()"
+                [class.text-slate-600]="selectedProjectCategory() !== 'agents' && !isDarkMode()"
+                [class.border]="true"
+                [class.border-white/5]="isDarkMode() && selectedProjectCategory() !== 'agents'"
+                [class.border-sunset-brand/10]="!isDarkMode() && selectedProjectCategory() !== 'agents'">
+          AI Agents
+        </button>
+        <button (click)="setProjectCategory('vision')"
+                class="px-5 py-2.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer hover:scale-102"
+                [class.bg-sunset-brand]="selectedProjectCategory() === 'vision'"
+                [class.text-white]="selectedProjectCategory() === 'vision'"
+                [class.bg-slate-900]="selectedProjectCategory() !== 'vision' && isDarkMode()"
+                [class.text-slate-300]="selectedProjectCategory() !== 'vision' && isDarkMode()"
+                [class.bg-white]="selectedProjectCategory() !== 'vision' && !isDarkMode()"
+                [class.text-slate-600]="selectedProjectCategory() !== 'vision' && !isDarkMode()"
+                [class.border]="true"
+                [class.border-white/5]="isDarkMode() && selectedProjectCategory() !== 'vision'"
+                [class.border-sunset-brand/10]="!isDarkMode() && selectedProjectCategory() !== 'vision'">
+          Vision &amp; ML
+        </button>
+        <button (click)="setProjectCategory('apps')"
+                class="px-5 py-2.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer hover:scale-102"
+                [class.bg-sunset-brand]="selectedProjectCategory() === 'apps'"
+                [class.text-white]="selectedProjectCategory() === 'apps'"
+                [class.bg-slate-900]="selectedProjectCategory() !== 'apps' && isDarkMode()"
+                [class.text-slate-300]="selectedProjectCategory() !== 'apps' && isDarkMode()"
+                [class.bg-white]="selectedProjectCategory() !== 'apps' && !isDarkMode()"
+                [class.text-slate-600]="selectedProjectCategory() !== 'apps' && !isDarkMode()"
+                [class.border]="true"
+                [class.border-white/5]="isDarkMode() && selectedProjectCategory() !== 'apps'"
+                [class.border-sunset-brand/10]="!isDarkMode() && selectedProjectCategory() !== 'apps'">
+          Web Applications
+        </button>
+      </div>
+
+      <!-- Filtered Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        @for (project of filteredProjects(); track project.id) {
+          <div class="rounded-3xl border transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full shadow-sm hover:shadow-xl group"
+               [class.bg-white]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()"
+               [class.border-sunset-brand/15]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()"
+               [class.bg-slate-900/40]="(project.id === 'jigar' || project.id === 'onboarding') && isDarkMode()"
+               [class.border-white/5]="(project.id === 'jigar' || project.id === 'onboarding') && isDarkMode()"
+               
+               [class.bg-sunset-charcoal]="project.id === 'signspeak'"
+               [class.text-white]="project.id === 'signspeak'"
+               [class.border-0]="project.id === 'signspeak' && !isDarkMode()"
+               [class.border-white/10]="project.id === 'signspeak' && isDarkMode()"
+               
+               [class.bg-gradient-to-br]="project.id === 'haydovchi'"
+               [class.from-sunset-brand]="project.id === 'haydovchi'"
+               [class.to-sunset-peach]="project.id === 'haydovchi'"
+               [class.text-white]="project.id === 'haydovchi'"
+               [class.border-0]="project.id === 'haydovchi'">
+            
+            <!-- Header banner with colored accent -->
+            <div class="h-2 rounded-t-3xl bg-gradient-to-r from-sunset-brand via-rose-500 to-twilight-600"></div>
+
+            <div class="p-8 flex-grow flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <!-- Icon & category label -->
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+                          [class.bg-white/15]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                          [class.text-white]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                          [class.bg-sunset-brand/10]="project.id === 'jigar' || project.id === 'onboarding'"
+                          [class.text-sunset-brand]="project.id === 'jigar' || project.id === 'onboarding'">
+                      <mat-icon>{{ project.icon }}</mat-icon>
+                    </span>
+                    <span class="font-mono text-xs tracking-wide uppercase font-semibold"
+                          [class.text-white/80]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                          [class.text-slate-500]="project.id === 'jigar' || project.id === 'onboarding'">
+                      {{ project.categoryLabel }}
+                    </span>
+                  </div>
+                </div>
+
+                <h3 class="font-display font-extrabold text-2xl transition-colors"
+                    [class.text-white]="project.id === 'signspeak' || project.id === 'haydovchi' || isDarkMode()"
+                    [class.text-sunset-charcoal]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()"
+                    [class.group-hover:text-sunset-brand]="project.id === 'jigar' || project.id === 'onboarding'">
+                  {{ project.title }}
+                </h3>
+
+                <p class="font-sans text-sm leading-relaxed font-light"
+                   [class.text-white/85]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                   [class.text-slate-300]="(project.id === 'jigar' || project.id === 'onboarding') && isDarkMode()"
+                   [class.text-[#636E72]]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()">
+                  {{ project.description }}
+                </p>
+              </div>
+
+              <!-- Tech badges and links -->
+              <div class="space-y-6 pt-4 border-t"
+                   [class.border-white/10]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                   [class.border-slate-800]="(project.id === 'jigar' || project.id === 'onboarding') && isDarkMode()"
+                   [class.border-sunset-brand/10]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()">
+                <div class="flex flex-wrap gap-1.5">
+                  @for (tag of project.tags; track tag) {
+                    <span class="px-2.5 py-1 rounded-md font-mono text-[11px] border"
+                          [class.bg-white/10]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                          [class.border-white/10]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                          [class.text-white/95]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                          [class.bg-slate-950/50]="(project.id === 'jigar' || project.id === 'onboarding') && isDarkMode()"
+                          [class.border-slate-850]="(project.id === 'jigar' || project.id === 'onboarding') && isDarkMode()"
+                          [class.text-slate-400]="(project.id === 'jigar' || project.id === 'onboarding') && isDarkMode()"
+                          [class.bg-sunset-brand/5]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()"
+                          [class.border-sunset-brand/10]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()"
+                          [class.text-sunset-brand]="(project.id === 'jigar' || project.id === 'onboarding') && !isDarkMode()">
+                      {{ tag }}
+                    </span>
+                  }
+                </div>
+
+                <div class="flex items-center gap-4 text-sm font-sans font-medium">
+                  @if (project.githubUrl) {
+                    <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center gap-1 transition-colors cursor-pointer"
+                       [class.text-white/80]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                       [class.hover:text-white]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                       [class.text-slate-400]="project.id === 'jigar' || project.id === 'onboarding'"
+                       [class.hover:text-sunset-brand]="project.id === 'jigar' || project.id === 'onboarding'">
+                      <mat-icon class="text-lg">terminal</mat-icon>
+                      <span>Repository</span>
+                    </a>
+                  }
+                  @if (project.liveUrl) {
+                    <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center gap-1 transition-colors cursor-pointer font-semibold"
+                       [class.text-white]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                       [class.hover:underline]="project.id === 'signspeak' || project.id === 'haydovchi'"
+                       [class.text-sunset-brand]="project.id === 'jigar' || project.id === 'onboarding'"
+                       [class.hover:text-sunset-brand/85]="project.id === 'jigar' || project.id === 'onboarding'">
+                      <mat-icon class="text-lg">launch</mat-icon>
+                      <span>Live Demo</span>
+                    </a>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-20 md:py-28 relative border-t"
+           [class.border-slate-850]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <h2 class="font-display text-xs font-bold tracking-widest text-sunset-brand uppercase">Career &amp; Studies</h2>
+        <p class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Experience &amp; Milestones</p>
+        <div class="w-12 h-1 bg-sunset-brand mx-auto rounded-full"></div>
+      </div>
+
+      <!-- Experience timeline -->
+      <div class="max-w-4xl mx-auto relative">
+        <!-- Vertical Line on Desktop -->
+        <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-slate-300 dark:bg-slate-800"></div>
+
+        <div class="space-y-12">
+          @for (exp of experiences; track exp.role; let i = $index) {
+            <div class="relative flex flex-col md:flex-row items-stretch md:justify-between group">
+              <!-- Dot Indicator on Desktop -->
+              <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 top-6 w-9 h-9 rounded-full items-center justify-center z-10 transition-colors border shadow-sm"
+                   [class.bg-slate-950]="isDarkMode()" [class.border-slate-800]="isDarkMode()"
+                   [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/20]="!isDarkMode()"
+                   [class.text-sunset-brand]="true">
+                <mat-icon class="text-base">{{ exp.icon }}</mat-icon>
+              </div>
+
+              <!-- Left Column (Empty on even, content on odd) -->
+              <div class="w-full md:w-[45%] md:text-right" [class.order-1]="i % 2 === 0" [class.order-3]="i % 2 !== 0">
+                @if (i % 2 === 0) {
+                  <!-- Card wrapper -->
+                  <div class="p-6 md:p-8 rounded-3xl border transition-all duration-300 hover:shadow-lg relative text-left"
+                       [class.bg-slate-900/40]="isDarkMode()" [class.border-white/5]="isDarkMode()"
+                       [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+                    <!-- Badge details -->
+                    <div class="flex items-center gap-2 mb-2 md:mb-1">
+                      <span class="px-2.5 py-0.5 rounded font-mono text-[10px] font-semibold uppercase tracking-wider bg-sunset-brand/10 text-sunset-brand">
+                        {{ exp.period }}
+                      </span>
+                      @if (exp.type === 'security') {
+                        <span class="px-2 py-0.5 rounded font-mono text-[10px] font-semibold uppercase bg-red-500/10 text-red-500">Red Team</span>
+                      }
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-xl mb-1" [class.text-white]="isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()">
+                      {{ exp.role }}
+                    </h3>
+                    <h4 class="font-sans text-sm font-semibold text-sunset-brand mb-4">{{ exp.organization }}</h4>
+                    <p class="font-sans text-sm leading-relaxed font-light mb-4" [class.text-slate-300]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">
+                      {{ exp.description }}
+                    </p>
+
+                    <ul class="space-y-2 text-xs font-sans font-light">
+                      @for (hl of exp.highlights; track hl) {
+                        <li class="flex items-start gap-2">
+                          <span class="text-sunset-brand mt-0.5 shrink-0"><mat-icon class="text-xs shrink-0 select-none">arrow_right</mat-icon></span>
+                          <span [class.text-slate-400]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">{{ hl }}</span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+
+              <!-- Center Spacing placeholder -->
+              <div class="hidden md:block w-[10%] order-2"></div>
+
+              <!-- Right Column (Content on even, empty on odd) -->
+              <div class="w-full md:w-[45%] text-left" [class.order-3]="i % 2 === 0" [class.order-1]="i % 2 !== 0">
+                @if (i % 2 !== 0) {
+                  <!-- Card wrapper -->
+                  <div class="p-6 md:p-8 rounded-3xl border transition-all duration-300 hover:shadow-lg relative text-left"
+                       [class.bg-slate-900/40]="isDarkMode()" [class.border-white/5]="isDarkMode()"
+                       [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+                    <!-- Badge details -->
+                    <div class="flex items-center gap-2 mb-2 md:mb-1">
+                      <span class="px-2.5 py-0.5 rounded font-mono text-[10px] font-semibold uppercase tracking-wider bg-sunset-brand/10 text-sunset-brand">
+                        {{ exp.period }}
+                      </span>
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-xl mb-1" [class.text-white]="isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()">
+                      {{ exp.role }}
+                    </h3>
+                    <h4 class="font-sans text-sm font-semibold text-sunset-brand mb-4">{{ exp.organization }}</h4>
+                    <p class="font-sans text-sm leading-relaxed font-light mb-4" [class.text-slate-300]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">
+                      {{ exp.description }}
+                    </p>
+
+                    <ul class="space-y-2 text-xs font-sans font-light">
+                      @for (hl of exp.highlights; track hl) {
+                        <li class="flex items-start gap-2">
+                          <span class="text-sunset-brand mt-0.5 shrink-0"><mat-icon class="text-xs shrink-0 select-none">arrow_right</mat-icon></span>
+                          <span [class.text-slate-400]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">{{ hl }}</span>
+                        </li>
+                      }
+                    </ul>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 md:py-28 relative border-t"
+           [class.border-slate-850]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <h2 class="font-display text-xs font-bold tracking-widest text-sunset-brand uppercase">Interaction</h2>
+        <p class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">Get in Touch</p>
+        <div class="w-12 h-1 bg-sunset-brand mx-auto rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
+        <!-- Contact cards info -->
+        <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
+          <div class="space-y-6">
+            <h3 class="font-display text-2xl font-bold tracking-tight">Let's discuss your next project!</h3>
+            <p class="font-sans font-light text-sm leading-relaxed" [class.text-slate-300]="isDarkMode()" [class.text-[#636E72]]="!isDarkMode()">
+              Whether you are looking to hire a Junior AI Engineer with actual building competencies, want to collaborate on multi-modal agent workflows, or have an interesting business concept to deploy — feel free to drop me a line!
+            </p>
+          </div>
+
+          <!-- Quick access fields -->
+          <div class="space-y-4 pt-6">
+            <a href="tel:+77073923854" 
+               class="flex items-center gap-4 p-4 rounded-3xl border transition-all duration-300"
+               [class.bg-slate-900/40]="isDarkMode()" [class.border-white/5]="isDarkMode()" [class.hover:border-sunset-brand]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()" [class.hover:border-sunset-brand]="!isDarkMode()">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center bg-sunset-brand/10 text-sunset-brand shrink-0">
+                <mat-icon>phone</mat-icon>
+              </span>
+              <div>
+                <span class="block text-xs font-mono text-slate-500">Phone Call</span>
+                <span class="font-sans font-semibold text-sm">+7 (707) 392-38-54</span>
+              </div>
+            </a>
+
+            <a href="mailto:baratovarslon8@gmail.com"
+               class="flex items-center gap-4 p-4 rounded-3xl border transition-all duration-300"
+               [class.bg-slate-900/40]="isDarkMode()" [class.border-white/5]="isDarkMode()" [class.hover:border-sunset-brand]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()" [class.hover:border-sunset-brand]="!isDarkMode()">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center bg-sunset-brand/10 text-sunset-brand shrink-0">
+                <mat-icon>mail_outline</mat-icon>
+              </span>
+              <div>
+                <span class="block text-xs font-mono text-slate-500">Direct Email</span>
+                <span class="font-sans font-semibold text-sm break-all">baratovarslon8&#64;gmail.com</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Social link icons -->
+          <div class="flex items-center gap-3 pt-6">
+            <a href="https://github.com/Simon4-ik" target="_blank" rel="noopener noreferrer"
+               class="w-11 h-11 rounded-xl border flex items-center justify-center transition-all cursor-pointer text-slate-400"
+               [class.bg-slate-900/40]="isDarkMode()" [class.border-white/5]="isDarkMode()" [class.hover:text-sunset-brand]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()" [class.hover:text-sunset-brand]="!isDarkMode()">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.164 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/muhammadabdulloh-nozimjonov" target="_blank" rel="noopener noreferrer"
+               class="w-11 h-11 rounded-xl border flex items-center justify-center transition-all cursor-pointer text-slate-400"
+               [class.bg-slate-900/40]="isDarkMode()" [class.border-white/5]="isDarkMode()" [class.hover:text-sunset-brand]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()" [class.hover:text-sunset-brand]="!isDarkMode()">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-.779s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Glassmorphic contact form -->
+        <div class="lg:col-span-7">
+          <div class="p-8 rounded-3xl border relative shadow-xl overflow-hidden transition-all duration-300"
+               [class.bg-slate-900/30]="isDarkMode()" [class.border-white/5]="isDarkMode()"
+               [class.bg-white]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+            
+            @if (formSubmitted()) {
+              <div class="py-12 flex flex-col items-center text-center space-y-4 animate-in fade-in zoom-in-95 duration-300">
+                <span class="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                  <mat-icon class="text-3xl">check_circle_outline</mat-icon>
+                </span>
+                <div class="space-y-1">
+                  <h4 class="font-display font-extrabold text-2xl" [class.text-white]="isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()">
+                    Transmission Successful
+                  </h4>
+                  <p class="font-sans text-sm font-light" [class.text-slate-400]="isDarkMode()" [class.text-slate-500]="!isDarkMode()">
+                    Thank you, Muhammadabdulloh will review and reply shortly.
+                  </p>
+                </div>
+              </div>
+            } @else {
+              <form [formGroup]="contactForm" (ngSubmit)="onSubmitContact()" class="space-y-6">
+                <!-- Name Field -->
+                <div class="space-y-2">
+                  <label for="name" class="block text-xs font-mono font-medium tracking-wide uppercase"
+                         [class.text-slate-400]="isDarkMode()" [class.text-slate-500]="!isDarkMode()">
+                    Full Name
+                  </label>
+                  <div class="relative">
+                    <input type="text" id="name" formControlName="name" placeholder="John Doe"
+                           class="w-full px-4 py-3 rounded-2xl border text-sm font-sans transition-all focus:outline-none focus:ring-1 focus:ring-sunset-brand"
+                           [class.bg-slate-950/60]="isDarkMode()" [class.border-slate-800]="isDarkMode()" [class.text-white]="isDarkMode()"
+                           [class.bg-sunset-bg]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()"/>
+                  </div>
+                  @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+                    <div class="text-[11px] font-mono text-red-500 flex items-center gap-1">
+                      <mat-icon class="text-sm">error_outline</mat-icon> Name is required (minimum 2 characters)
+                    </div>
+                  }
+                </div>
+
+                <!-- Email Field -->
+                <div class="space-y-2">
+                  <label for="email" class="block text-xs font-mono font-medium tracking-wide uppercase"
+                         [class.text-slate-400]="isDarkMode()" [class.text-slate-500]="!isDarkMode()">
+                    Email Address
+                  </label>
+                  <div class="relative">
+                    <input type="email" id="email" formControlName="email" placeholder="john@example.com"
+                           class="w-full px-4 py-3 rounded-2xl border text-sm font-sans transition-all focus:outline-none focus:ring-1 focus:ring-sunset-brand"
+                           [class.bg-slate-950/60]="isDarkMode()" [class.border-slate-800]="isDarkMode()" [class.text-white]="isDarkMode()"
+                           [class.bg-sunset-bg]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()"/>
+                  </div>
+                  @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+                    <div class="text-[11px] font-mono text-red-500 flex items-center gap-1">
+                      <mat-icon class="text-sm">error_outline</mat-icon> Please enter a valid email address
+                    </div>
+                  }
+                </div>
+
+                <!-- Message Field -->
+                <div class="space-y-2">
+                  <label for="message" class="block text-xs font-mono font-medium tracking-wide uppercase"
+                         [class.text-slate-400]="isDarkMode()" [class.text-slate-500]="!isDarkMode()">
+                    Your Message
+                  </label>
+                  <div class="relative">
+                    <textarea id="message" formControlName="message" rows="4" placeholder="Hi Muhammadabdulloh, I'd like to collaborate on..."
+                              class="w-full px-4 py-3 rounded-2xl border text-sm font-sans transition-all focus:outline-none focus:ring-1 focus:ring-sunset-brand resize-none"
+                              [class.bg-slate-950/60]="isDarkMode()" [class.border-slate-800]="isDarkMode()" [class.text-white]="isDarkMode()"
+                              [class.bg-sunset-bg]="!isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()" [class.text-sunset-charcoal]="!isDarkMode()"></textarea>
+                  </div>
+                  @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+                    <div class="text-[11px] font-mono text-red-500 flex items-center gap-1">
+                      <mat-icon class="text-sm">error_outline</mat-icon> Message is required (minimum 10 characters)
+                    </div>
+                  }
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" [disabled]="formSending()"
+                        class="w-full py-4 rounded-2xl font-sans font-medium text-white bg-sunset-brand hover:opacity-90 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-sunset-brand/15 cursor-pointer">
+                  @if (formSending()) {
+                    <span class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                    <span>Broadcasting...</span>
+                  } @else {
+                    <mat-icon>send</mat-icon>
+                    <span>Transmit Message</span>
+                  }
+                </button>
+              </form>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t"
+          [class.border-slate-850]="isDarkMode()" [class.border-sunset-brand/10]="!isDarkMode()">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <p class="font-display text-sm font-bold tracking-tight">Muhammadabdulloh Nozimjonov</p>
+      <p class="font-sans text-xs" [class.text-slate-500]="isDarkMode()" [class.text-slate-400]="!isDarkMode()">
+        &copy; 2026. All rights reserved. Designed with Clean Minimalism &amp; Sunset theme.
+      </p>
+    </div>
+  </footer>
+</div>
